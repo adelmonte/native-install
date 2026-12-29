@@ -207,6 +207,10 @@ pub struct Build {
     /// local: the git address of the official tree of build files, which buildbot follows and takes packages from.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tree: Option<String>,
+    /// The list of build files native's search and install read (`tree_index` in
+    /// /etc/native.toml), on every machine. Unset: the official tree's; empty: none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<String>,
     /// local, with a tree: packages and bundles (@name) from it for buildbot to build.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub add: Vec<String>,
@@ -219,7 +223,7 @@ pub struct Build {
 
 impl Default for Build {
     fn default() -> Self {
-        Build { server: Server::Later, now: false, tree: None, add: vec![], ssh: None, repo: None }
+        Build { server: Server::Later, now: false, tree: None, index: None, add: vec![], ssh: None, repo: None }
     }
 }
 
@@ -394,6 +398,12 @@ impl Config {
         }
         if let Some(t) = &self.build.tree && !valid_tree(t) {
             bail!("[build] tree {t:?} isn't https://... or the whole path of a directory");
+        }
+        if let Some(i) = &self.build.index
+            && !i.is_empty()
+            && !(["https://", "http://", "file:///"].iter().any(|p| i.starts_with(p)) && !i.contains(|c: char| c.is_whitespace() || c.is_control()))
+        {
+            bail!("[build] index {i:?} isn't the address of an index.toml (https://..., or file:///...), or empty for none");
         }
         if let Some(n) = self.build.add.iter().find(|n| !valid_package(n)) {
             bail!("[build] add: {n:?} isn't a package's or a bundle's name");

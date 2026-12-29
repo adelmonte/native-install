@@ -11,6 +11,8 @@ use std::collections::BTreeMap;
 
 pub const ROOT: &str = "/mnt";
 const SEED: &str = "/var/lib/native/seed";
+/// The official tree's list of build files: what native's search and install read unless told otherwise.
+const OFFICIAL_INDEX: &str = "https://git.nativelinux.io/native/tree/raw/master/index.toml";
 /// Where buildbot publishes, and the keys native trusts: the ISO's, and those with buildbot's own.
 const LOCAL_REPO: &str = "/var/lib/buildbot/repo";
 const KEYRING: &str = "/etc/native/keys/buildbot.gpg";
@@ -307,6 +309,7 @@ fn native_toml(c: &Config, seed: &str, client: bool) -> String {
         _ => &["libudev", "udev", "system-files", "seatd", "polkit-elogind", "libdbus"],
     });
     t.insert("prefer".into(), strings(&prefer));
+    t.insert("tree_index".into(), c.build.index.as_deref().unwrap_or(OFFICIAL_INDEX).into());
     if let (true, Server::Client, Some(url), Some(name), Some(ssh)) = (client, c.build.server, &c.build.repo, c.repo_name(), &c.build.ssh) {
         repos.push(repo(name, url));
         t.insert("buildbot".into(), toml::Value::Table(table(vec![("server", ssh.as_str().into()), ("remote_command", "sudo buildbot".into())])));
@@ -1182,6 +1185,10 @@ pub mod tests {
         assert_eq!(t["repos"][1]["server"].as_str(), Some("file:///var/lib/native/seed"));
         assert_eq!(t["buildbot"]["server"].as_str(), Some("you@buildbot.lan"));
         assert!(!native_toml(&c, "/run/native/repo", false).contains("buildbot.lan"), "the install itself uses the ISO's repo only");
+        assert_eq!(t.get("tree_index").and_then(|v| v.as_str()), Some(OFFICIAL_INDEX), "the official tree's list unless told otherwise");
+        let mut own = c.clone();
+        own.build.index = Some(String::new());
+        assert!(native_toml(&own, SEED, true).contains("tree_index = \"\""), "an empty index turns it off");
         c.build = Default::default();
         c.build.server = Server::Local;
         let p = planned(&c);

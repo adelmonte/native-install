@@ -596,9 +596,9 @@ where
                     (c.build.ssh, c.build.repo) = (Some(ssh), Some(repo));
                     ch.c = c;
                 }
-                Some(0) => ch.c.build = config::Build { tree: ch.c.build.tree.take(), ..Default::default() },
+                Some(0) => ch.c.build = config::Build { tree: ch.c.build.tree.take(), index: ch.c.build.index.take(), ..Default::default() },
                 Some(i) => {
-                    let mut b = config::Build { server: Server::Local, now: i == 2, tree: ch.c.build.tree.clone(), add: ch.c.build.add.clone(), ..Default::default() };
+                    let mut b = config::Build { server: Server::Local, now: i == 2, tree: ch.c.build.tree.clone(), index: ch.c.build.index.clone(), add: ch.c.build.add.clone(), ..Default::default() };
                     let ok = |s: &str| (!s.is_empty() && !config::valid_tree(s)).then(|| "https://… or the whole path of a directory.".to_string());
                     let Some(tree) = ui.line("Build server", "Git address of a tree of build files to follow and add packages from (empty: none):", b.tree.as_deref().unwrap_or(""), &ok)? else { return Ok(()) };
                     b.tree = (!tree.is_empty()).then_some(tree);
