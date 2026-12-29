@@ -12,7 +12,7 @@ license=('GPL-3.0-or-later')
 makedepends=('cargo')
 options=('!lto')
 source=("native-install-$pkgver.tar.gz")
-sha256sums=('792a0692d2718504bcdaaec73fc93953ce117786dd46946eab9f08a2eefb761a')
+sha256sums=('9e8593902770aad98bb281bfdc25d397a601d8663af27e2c320d385e92f06619')
 
 prepare() {
     cd "native-install-$pkgver"
