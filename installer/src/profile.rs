@@ -40,7 +40,7 @@ pub struct Profile {
     /// It only works with systemd as the init.
     #[serde(default)]
     pub systemd: bool,
-    /// It doesn't work with systemd as the init.
+    /// native-install doesn't set it up with systemd as the init.
     #[serde(default)]
     pub not_systemd: bool,
     /// It asks logind: elogind takes session-daemon's place where the init isn't systemd.

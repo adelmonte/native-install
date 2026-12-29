@@ -842,7 +842,7 @@ pub fn problems(c: &Config, m: &Machine, profiles: &[Profile], plan: &Plan) -> V
         && p.not_systemd
         && c.system.init == Init::Systemd
     {
-        out.push(format!("{} doesn't work with systemd as the init", p.name));
+        out.push(format!("native-install doesn't set up {} with systemd as the init", p.name));
     }
     match &m.repo {
         None => out.push(format!("no package repo at {}: is this the native ISO?", crate::machine::ISO_REPO)),

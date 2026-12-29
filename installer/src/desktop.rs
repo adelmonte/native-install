@@ -61,7 +61,7 @@ pub fn steps(p: &Profile, h: &Here) -> Result<(Vec<Action>, Vec<String>)> {
         bail!("{} only works with systemd as the init, and this system has {}", p.name, h.init.name());
     }
     if p.not_systemd && h.init == Init::Systemd {
-        bail!("{} doesn't work with systemd as the init", p.name);
+        bail!("native-install doesn't set up {} with systemd as the init; pick another init, or change its build files after installing", p.name);
     }
     if p.packages.is_empty() || p.id == "base" {
         bail!("{} isn't a desktop", p.name);
