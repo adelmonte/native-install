@@ -3,7 +3,7 @@
 # git archive --prefix=native-install-$pkgver/ v$pkgver | gzip -n
 pkgbase=native-install
 pkgname=('native-install' 'native-chroot' 'native-boot')
-pkgver=0.3.3
+pkgver=0.3.4
 pkgrel=1
 pkgdesc="Installs native from the ISO: a menu, or a config file"
 arch=('x86_64')

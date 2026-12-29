@@ -763,7 +763,7 @@ dependencies = [
 
 [[package]]
 name = "native-boot"
-version = "0.3.3"
+version = "0.3.4"
 dependencies = [
  "libc",
  "serde",
@@ -772,14 +772,14 @@ dependencies = [
 
 [[package]]
 name = "native-chroot"
-version = "0.3.3"
+version = "0.3.4"
 dependencies = [
  "libc",
 ]
 
 [[package]]
 name = "native-install"
-version = "0.3.3"
+version = "0.3.4"
 dependencies = [
  "anyhow",
  "clap",
