@@ -69,7 +69,7 @@ With the build server on "this machine", the installer names its repo and trusts
 
 `tree = "https://…"` under `[build]` is the git address of a tree of build files for that buildbot to follow, and `add = ["@multimedia", "hexyl"]` names packages and bundles from it to build. A desktop that isn't on the ISO is added the same way. Both need the network during the install.
 
-`index = "https://…/index.toml"` under `[build]` is the list of build files native's search and install read on the new system (`tree_index` in `/etc/native.toml`). Unset, it is the official tree's; `index = ""` leaves it out.
+`index = "https://…/index.toml"` under `[build]` is the list of build files native's search and install read on the new system (`tree_index` in `/etc/native.toml`). Unset, it is the official tree's; `index = ""` leaves it out. The hub's user submissions are offered as a second list, commented out.
 
 ## Building
 
