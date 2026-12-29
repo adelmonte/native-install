@@ -1,0 +1,30 @@
+# An unattended install for a virtual machine: Base, init-sv, the whole of
+# /dev/vda as ext4, no encryption.
+#   native-install --config vm.toml --yes
+# Replace both hashes with the output of: openssl passwd -6
+[disk]
+device = "/dev/vda"
+layout = "wipe"
+filesystem = "ext4"
+encrypt = false
+swap = "zram"
+
+[system]
+locale = "en_US.UTF-8"
+keymap = "us"
+timezone = "America/New_York"
+hostname = "native-vm"
+kernel = ["linux"]
+init = "init-sv"
+root_password_hash = "$6$REPLACE$WITHROOTHASH"
+
+[[users]]
+name = "you"
+groups = ["wheel", "audio", "video", "input"]
+password_hash = "$6$REPLACE$WITHUSERHASH"
+
+[install]
+profile = "base"
+
+[build]
+server = "later"

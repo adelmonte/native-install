@@ -1,0 +1,15 @@
+name = "Cinnamon"
+description = "Linux Mint's desktop environment, with the LightDM login screen"
+packages = [
+    "cinnamon", "xf86-input-libinput", "mesa-x11", "cinnamon-session", "muffin",
+    "cinnamon-control-center", "cinnamon-settings-daemon", "cinnamon-screensaver",
+    "cinnamon-desktop", "cinnamon-menus", "xdg-desktop-portal-xapp", "xdg-desktop-portal-gtk",
+    "network-manager-applet", "blueman", "gnome-keyring", "xorg-server", "lightdm",
+    "lightdm-gtk-greeter", "pipewire", "wireplumber", "networkmanager", "bluez",
+    "power-profiles-daemon", "nemo", "gnome-terminal", "xed", "xviewer", "xreader",
+    "gnome-calculator", "gnome-screenshot",
+]
+services = ["lightdm", "NetworkManager", "bluetoothd", "power-profiles-daemon"]
+# its network settings are NetworkManager's
+replaces = ["iwd", "network-daemon"]
+logind = true

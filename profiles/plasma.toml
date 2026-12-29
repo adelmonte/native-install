@@ -1,0 +1,25 @@
+name = "KDE Plasma"
+description = "KDE's desktop, with the SDDM login screen"
+packages = [
+    "qt6-multimedia-ffmpeg", "tesseract-data-eng",
+    "plasma-desktop", "plasma-workspace", "plasma-workspace-wallpapers", "kwin", "sddm", "sddm-kcm",
+    "plasma-nm", "plasma-pa", "plasma-systemmonitor", "plasma-disks", "plasma-vault",
+    "plasma-integration", "powerdevil", "bluedevil", "kscreen", "kscreenlocker", "systemsettings",
+    "breeze", "breeze-gtk", "kde-gtk-config", "xdg-desktop-portal-kde", "polkit-kde-agent",
+    "kinfocenter", "kwallet-pam", "kmenuedit", "discover", "kdeplasma-addons", "ksshaskpass",
+    "print-manager", "ocean-sound-theme", "spectacle", "layer-shell-qt", "dolphin", "konsole",
+    "kate", "ark", "gwenview", "okular", "kcalc", "filelight", "pipewire", "wireplumber",
+    "networkmanager", "bluez", "power-profiles-daemon",
+]
+services = ["sddm", "NetworkManager", "bluetoothd", "power-profiles-daemon"]
+# its network settings are NetworkManager's
+replaces = ["iwd", "network-daemon"]
+logind = true
+files."/etc/sddm.conf.d/wayland.conf" = '''
+[General]
+DisplayServer=wayland
+GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell
+
+[Wayland]
+CompositorCommand=kwin_wayland --no-global-shortcuts --no-lockscreen --locale1
+'''

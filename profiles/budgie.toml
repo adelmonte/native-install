@@ -1,0 +1,23 @@
+name = "Budgie"
+description = "One panel and a sidebar, with a console login screen"
+packages = [
+    "budgie-desktop", "budgie-session", "budgie-desktop-services", "labwc", "budgie-control-center",
+    "budgie-desktop-view", "budgie-backgrounds", "swaybg", "swayidle", "gtklock", "wlopm",
+    "xdg-desktop-portal-wlr", "xdg-desktop-portal-gtk", "network-manager-applet", "gnome-keyring",
+    "greetd", "greetd-tuigreet", "pipewire", "wireplumber", "networkmanager", "bluez",
+    "power-profiles-daemon", "nemo", "gnome-terminal", "gnome-text-editor", "loupe", "papers",
+    "gnome-calculator", "gnome-system-monitor",
+]
+services = ["greetd", "NetworkManager", "bluetoothd", "power-profiles-daemon"]
+# its network settings are NetworkManager's
+replaces = ["iwd", "network-daemon"]
+logind = true
+libseat = true
+files."/etc/greetd/config.toml" = '''
+[terminal]
+vt = 7
+
+[default_session]
+command = "tuigreet --time --remember --remember-session --sessions /usr/share/wayland-sessions"
+user = "greeter"
+'''

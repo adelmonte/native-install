@@ -1,0 +1,16 @@
+name = "GNOME"
+description = "GNOME, with the GDM login screen (needs systemd as the init)"
+packages = [
+    "gnome-shell", "gnome-session", "gdm", "gnome-settings-daemon", "gnome-control-center",
+    "gnome-keyring", "gnome-backgrounds", "nautilus", "gnome-console", "gnome-text-editor",
+    "gnome-calculator", "gnome-calendar", "gnome-characters", "gnome-clocks", "gnome-contacts",
+    "gnome-disk-utility", "gnome-extensions-app", "gnome-font-viewer", "gnome-maps", "gnome-software",
+    "gnome-system-monitor", "gnome-user-docs", "gnome-weather", "xdg-desktop-portal-gnome",
+    "xdg-user-dirs-gtk", "loupe", "papers", "showtime", "snapshot", "baobab", "simple-scan",
+    "sushi", "orca", "epiphany", "gvfs", "gvfs-mtp", "gvfs-smb", "pipewire", "wireplumber",
+    "networkmanager", "bluez", "power-profiles-daemon",
+]
+services = ["gdm", "NetworkManager", "bluetoothd", "power-profiles-daemon"]
+# its network settings are NetworkManager's
+replaces = ["iwd", "network-daemon"]
+systemd = true

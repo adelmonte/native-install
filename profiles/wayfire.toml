@@ -1,0 +1,29 @@
+name = "Wayfire"
+description = "A 3D Wayland compositor, started at login on tty1"
+packages = [
+    "wayfire", "wf-shell", "wcm", "wf-recorder", "swayidle", "swaylock", "mako", "fuzzel", "foot",
+    "grim", "slurp", "xdg-desktop-portal-wlr", "xdg-desktop-portal-gtk", "pipewire", "wireplumber",
+]
+libseat = true
+
+[session]
+desktop = "wayfire:wlroots"
+run = "bus run wayfire"
+config_base = "/usr/share/doc/wayfire/wayfire.ini"
+config = [".config/wayfire.ini", '''
+
+# Above: Wayfire's own example, which starts wf-shell, mako and swayidle. Below: native-install's additions.
+[command]
+command_terminal = foot
+command_launcher = fuzzel
+
+# Your services: sound (svctrl lists them).
+[autostart]
+services = supervisor --user --exit-with-compositor
+''']
+
+# Each user's own services, with init-sv.
+[user_services]
+pipewire = { description = "Audio and video server", run = "pipewire" }
+pipewire-pulse = { description = "PulseAudio compatibility for PipeWire", run = "pipewire-pulse", needs = ["pipewire"] }
+wireplumber = { description = "Session manager for PipeWire", run = "wireplumber", needs = ["pipewire"] }

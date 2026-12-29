@@ -1,0 +1,15 @@
+name = "MATE"
+description = "GNOME 2 carried on, with the LightDM login screen"
+packages = [
+    "mate-session-manager", "xf86-input-libinput", "mesa-x11", "mate-panel", "mate-menus", "marco",
+    "mate-desktop", "mate-control-center", "mate-settings-daemon", "mate-notification-daemon",
+    "mate-polkit", "mate-power-manager", "mate-screensaver", "mate-media", "mate-icon-theme",
+    "mate-themes", "network-manager-applet", "blueman", "xdg-desktop-portal-gtk", "xorg-server",
+    "lightdm", "lightdm-gtk-greeter", "pipewire", "wireplumber", "networkmanager", "bluez",
+    "power-profiles-daemon", "caja", "mate-terminal", "pluma", "eom", "atril", "engrampa",
+    "mate-calc", "mate-system-monitor", "mate-utils", "mate-user-guide",
+]
+services = ["lightdm", "NetworkManager", "bluetoothd", "power-profiles-daemon"]
+# its network settings are NetworkManager's
+replaces = ["iwd", "network-daemon"]
+logind = true

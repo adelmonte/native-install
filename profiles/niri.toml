@@ -1,0 +1,27 @@
+name = "niri"
+description = "A scrollable tiling Wayland compositor, started at login on tty1"
+packages = ["niri", "foot", "fuzzel", "xdg-desktop-portal-gnome", "xdg-desktop-portal-gtk", "waybar", "mako", "swaybg", "swayidle", "swaylock", "pipewire", "wireplumber"]
+libseat = true
+
+[session]
+desktop = "niri"
+run = "bus run niri --session"
+config = [".config/niri/config.kdl", '''
+// niri's own settings, then yours. It starts Waybar itself.
+include "/usr/share/doc/niri/default-config.kdl"
+
+// Starts your services: sound, notifications, the screen lock (svctrl lists them).
+spawn-at-startup "supervisor" "--user" "--exit-with-compositor"
+
+binds {
+    Mod+T hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
+}
+''']
+
+# Each user's own services, with init-sv.
+[user_services]
+pipewire = { description = "Audio and video server", run = "pipewire" }
+pipewire-pulse = { description = "PulseAudio compatibility for PipeWire", run = "pipewire-pulse", needs = ["pipewire"] }
+wireplumber = { description = "Session manager for PipeWire", run = "wireplumber", needs = ["pipewire"] }
+mako = { description = "Notifications", run = "mako" }
+swayidle = { description = "Locks the screen after five minutes", run = ["swayidle", "-w", "timeout", "300", "swaylock -f"] }

@@ -1,0 +1,24 @@
+name = "Phosh"
+description = "For phones and tablets (needs systemd as the init)"
+packages = [
+    "phosh", "phoc", "gnome-session", "gnome-settings-daemon", "stevia", "feedbackd",
+    "phosh-mobile-settings", "gnome-control-center", "xdg-desktop-portal-phosh",
+    "xdg-desktop-portal-wlr", "xdg-desktop-portal-gtk", "gnome-keyring", "greetd",
+    "greetd-tuigreet", "pipewire", "wireplumber", "networkmanager", "bluez",
+    "power-profiles-daemon", "nautilus", "gnome-console", "gnome-text-editor", "epiphany",
+    "gnome-calls", "chatty", "gnome-contacts", "gnome-clocks", "gnome-calculator", "snapshot",
+    "loupe",
+]
+services = ["greetd", "NetworkManager", "bluetoothd", "power-profiles-daemon"]
+# its network settings are NetworkManager's
+replaces = ["iwd", "network-daemon"]
+systemd = true
+libseat = true
+files."/etc/greetd/config.toml" = '''
+[terminal]
+vt = 7
+
+[default_session]
+command = "tuigreet --time --remember --remember-session --sessions /usr/share/wayland-sessions"
+user = "greeter"
+'''

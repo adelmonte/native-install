@@ -1,0 +1,29 @@
+name = "Sway"
+description = "A tiling Wayland compositor, started at login on tty1"
+packages = ["sway", "foot", "swaybg", "swayidle", "swaylock", "xdg-desktop-portal-wlr", "xdg-desktop-portal-gtk", "waybar", "mako", "fuzzel", "grim", "slurp", "pipewire", "wireplumber"]
+libseat = true
+
+[session]
+desktop = "sway"
+run = "bus run sway"
+config = [".config/sway/config", '''
+# Sway's own settings, then yours. man 5 sway lists them all.
+include /etc/sway/config
+
+# Waybar is the bar.
+bar bar-0 {
+    mode invisible
+}
+
+# Starts your services: sound, Waybar, notifications, the screen lock (svctrl lists them).
+exec supervisor --user --exit-with-parent
+''']
+
+# Each user's own services, with init-sv.
+[user_services]
+pipewire = { description = "Audio and video server", run = "pipewire" }
+pipewire-pulse = { description = "PulseAudio compatibility for PipeWire", run = "pipewire-pulse", needs = ["pipewire"] }
+wireplumber = { description = "Session manager for PipeWire", run = "wireplumber", needs = ["pipewire"] }
+mako = { description = "Notifications", run = "mako" }
+swayidle = { description = "Locks the screen after five minutes", run = ["swayidle", "-w", "timeout", "300", "swaylock -f"] }
+waybar = { description = "Status bar", run = "waybar" }

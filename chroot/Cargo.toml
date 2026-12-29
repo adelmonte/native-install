@@ -1,0 +1,9 @@
+[package]
+name = "native-chroot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Runs a shell or command inside an installed system, with everything it needs mounted"
+
+[dependencies]
+libc = "0.2"

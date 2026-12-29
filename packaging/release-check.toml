@@ -1,0 +1,4 @@
+[native-install]
+source = "git"
+git = "https://github.com/adelmonte/native-install.git"
+prefix = "v"

@@ -1,0 +1,7 @@
+description = "Updating the boot entries (native-boot)..."
+when = "after"
+run = ["/usr/bin/native-boot", "--hook"]
+
+[[trigger]]
+on = ["install", "upgrade", "remove"]
+paths = ["usr/share/limine/BOOTX64.EFI", "usr/share/refind/refind_x64.efi", "usr/lib/systemd/boot/efi/*", "usr/lib/grub/x86_64-efi/*", "usr/lib/modules/*/vmlinuz", "usr/lib/modules/*/extramodules/*", "usr/lib/firmware/*", "boot/*-ucode.img", "usr/lib/ukigen/*", "usr/bin/ukigen"]

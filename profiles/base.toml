@@ -1,0 +1,8 @@
+name = "Base"
+description = "A console system that boots to a login prompt"
+packages = ["native-base", "linux", "linux-firmware", "ukigen", "native-boot", "sudo", "natvim",
+            "udev", "kbd", "bus-daemon",
+            "iwd", "network-daemon", "dns-daemon", "timesync-daemon", "log-daemon"]
+microcode = true
+services = ["early", "getty@tty1", "log-daemon", "bus-daemon", "iwd", "network-daemon", "dns-daemon", "timesync-daemon"]
+# the init is added by native-install, from the Init line

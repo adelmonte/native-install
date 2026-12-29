@@ -1,0 +1,17 @@
+name = "Pantheon"
+description = "elementary OS's desktop environment (needs systemd as the init)"
+packages = [
+    "pantheon-session", "gala", "wingpanel", "pantheon-applications-menu",
+    "pantheon-quick-settings", "pantheon-dock", "switchboard", "pantheon-settings-daemon",
+    "pantheon-default-settings", "pantheon-notifications", "pantheon-polkit-agent",
+    "elementary-icon-theme", "gtk-theme-elementary", "elementary-wallpapers",
+    "sound-theme-elementary", "xdg-desktop-portal-pantheon", "xdg-desktop-portal-gtk",
+    "gnome-keyring", "lightdm", "lightdm-pantheon-greeter", "pipewire", "wireplumber",
+    "networkmanager", "bluez", "power-profiles-daemon", "pantheon-files", "pantheon-terminal",
+    "pantheon-code", "pantheon-photos", "pantheon-music", "pantheon-videos", "pantheon-calendar",
+    "pantheon-tasks", "pantheon-calculator", "pantheon-camera", "pantheon-screenshot",
+]
+services = ["lightdm", "NetworkManager", "bluetoothd", "power-profiles-daemon"]
+# its network settings are NetworkManager's
+replaces = ["iwd", "network-daemon"]
+systemd = true

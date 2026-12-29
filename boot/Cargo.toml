@@ -1,0 +1,11 @@
+[package]
+name = "native-boot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Builds the boot images and keeps the firmware's boot entries in step with them"
+
+[dependencies]
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+toml = "1"

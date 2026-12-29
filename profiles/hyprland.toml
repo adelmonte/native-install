@@ -1,0 +1,32 @@
+name = "Hyprland"
+description = "A dynamic tiling Wayland compositor, started at login on tty1"
+packages = [
+    "hyprland", "hyprpaper", "swayidle", "swaylock", "hyprpolkitagent", "hyprpicker", "waybar",
+    "mako", "fuzzel", "foot", "grim", "slurp", "wl-clipboard", "xdg-desktop-portal-hyprland",
+    "xdg-desktop-portal-gtk", "pipewire", "wireplumber",
+]
+libseat = true
+
+[session]
+desktop = "Hyprland"
+run = "bus run start-hyprland"
+config_base = "/usr/share/hypr/hyprland.lua"
+config = [".config/hypr/hyprland.lua", '''
+
+-- Above: Hyprland's own example. Below: native-install's additions.
+-- Super+D opens the launcher.
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("fuzzel"))
+-- Your services: sound, Waybar, notifications, the screen lock (svctrl lists them).
+hl.on("hyprland.start", function ()
+  hl.exec_cmd("supervisor --user --exit-with-parent")
+end)
+''']
+
+# Each user's own services, with init-sv.
+[user_services]
+pipewire = { description = "Audio and video server", run = "pipewire" }
+pipewire-pulse = { description = "PulseAudio compatibility for PipeWire", run = "pipewire-pulse", needs = ["pipewire"] }
+wireplumber = { description = "Session manager for PipeWire", run = "wireplumber", needs = ["pipewire"] }
+mako = { description = "Notifications", run = "mako" }
+waybar = { description = "Status bar", run = "waybar" }
+swayidle = { description = "Locks the screen after five minutes", run = ["swayidle", "-w", "timeout", "300", "swaylock -f"] }

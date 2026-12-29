@@ -1,0 +1,16 @@
+name = "COSMIC"
+description = "System76's desktop environment, with its own login screen"
+packages = [
+    "cosmic-session", "cosmic-comp", "cosmic-panel", "cosmic-applets", "cosmic-launcher",
+    "cosmic-app-library", "cosmic-workspaces", "cosmic-osd", "cosmic-notifications",
+    "cosmic-settings", "cosmic-settings-daemon", "cosmic-initial-setup", "cosmic-bg", "cosmic-idle",
+    "cosmic-randr", "cosmic-greeter", "cosmic-icon-theme", "cosmic-wallpapers", "cosmic-screenshot",
+    "xdg-desktop-portal-cosmic", "pipewire", "wireplumber", "networkmanager", "bluez",
+    "power-profiles-daemon", "cosmic-files", "cosmic-terminal", "cosmic-text-editor",
+    "cosmic-player", "cosmic-store",
+]
+services = ["cosmic-greeter-daemon", "cosmic-greeter", "NetworkManager", "bluetoothd", "power-profiles-daemon"]
+# its network settings are NetworkManager's
+replaces = ["iwd", "network-daemon"]
+logind = true
+libseat = true

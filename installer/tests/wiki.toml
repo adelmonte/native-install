@@ -1,0 +1,31 @@
+[disk]
+device = "/dev/nvme0n1"
+layout = "wipe"            # wipe | free-space | manual
+filesystem = "btrfs"       # ext4 | btrfs | xfs
+encrypt = true             # LUKS2; the passphrase is asked for, never stored
+swap = "zram"              # zram | file | none
+swap_size = "8G"           # only for swap = "file"
+
+[system]
+locale = "en_US.UTF-8"
+keymap = "us"
+timezone = "America/New_York"
+hostname = "mylaptop"
+kernel = ["linux"]         # add "linux-native" to tailor one later
+init = "init-sv"           # init-sv | systemd | dinit | openrc | runit | s6
+
+[[users]]
+name = "you"
+groups = ["wheel", "audio", "video", "input"]
+# no password here: asked for during the install
+
+[install]
+profile = "native-desktop" # base | native-desktop | plasma | gnome | sway | hyprland | niri | other
+packages = ["firefox", "buildbot"]
+services_add = ["bluetoothd"]
+services_remove = []
+
+[build]
+server = "client"          # later | local | client
+ssh = "you@buildbot.lan"
+repo = "http://buildbot.lan:8081/buildbot/buildbot-mylaptop"

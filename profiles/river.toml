@@ -1,0 +1,32 @@
+name = "river"
+description = "A Wayland compositor with separate window managers, here with rill's scrolling one, started at login on tty1"
+packages = [
+    "river", "rill", "swaybg", "swayidle", "swaylock", "waybar", "mako", "fuzzel", "foot", "grim", "slurp",
+    "xdg-desktop-portal-wlr", "xdg-desktop-portal-gtk", "pipewire", "wireplumber",
+]
+libseat = true
+
+[session]
+desktop = "river"
+run = "bus run river"
+config = [".config/river/init", '''
+#!/bin/sh
+# What river starts. Your services, with init-sv: sound, Waybar, notifications, the screen lock (svctrl lists them).
+command -v supervisor >/dev/null && supervisor --user --exit-with-compositor &
+# The window manager. Its settings are its own example, with Super+Enter for a terminal and Super+D for the launcher.
+C=$HOME/.config/rill/config.zon
+[ -e "$C" ] || {
+    mkdir -p "${C%/*}"
+    sed 's|^    [.]keybindings = [.]{|&\n        .{ .key = "Return", .modifiers = .{ .mod4 = true }, .action = .{ .spawn = .{"foot"} } },\n        .{ .key = "d", .modifiers = .{ .mod4 = true }, .action = .{ .spawn = .{"fuzzel"} } },|' /usr/share/doc/rill/config.zon > "$C"
+}
+exec rill
+''']
+
+# Each user's own services, with init-sv.
+[user_services]
+pipewire = { description = "Audio and video server", run = "pipewire" }
+pipewire-pulse = { description = "PulseAudio compatibility for PipeWire", run = "pipewire-pulse", needs = ["pipewire"] }
+wireplumber = { description = "Session manager for PipeWire", run = "wireplumber", needs = ["pipewire"] }
+mako = { description = "Notifications", run = "mako" }
+waybar = { description = "Status bar", run = "waybar" }
+swayidle = { description = "Locks the screen after five minutes", run = ["swayidle", "-w", "timeout", "300", "swaylock -f"] }

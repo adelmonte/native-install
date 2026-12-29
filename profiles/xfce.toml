@@ -1,0 +1,15 @@
+name = "Xfce"
+description = "A light, classic desktop environment, on X11 with its own window manager"
+packages = [
+    "xfce4-session", "xfwm4", "xorg-server", "xf86-input-libinput", "mesa-x11", "lightdm",
+    "lightdm-gtk-greeter", "thunar-volman", "thunar-archive-plugin", "xfce4-pulseaudio-plugin",
+    "xfce4-whiskermenu-plugin", "xfce4-taskmanager", "xfce4-panel", "xfdesktop", "xfce4-settings",
+    "xfconf", "xfce4-appfinder", "xfce4-notifyd", "xfce4-power-manager", "xfce4-screensaver",
+    "polkit-gnome", "network-manager-applet", "blueman", "xdg-desktop-portal-gtk", "pipewire",
+    "wireplumber", "networkmanager", "bluez", "power-profiles-daemon", "thunar", "tumbler",
+    "xfce4-terminal", "mousepad", "ristretto", "xfce4-screenshooter", "pavucontrol",
+]
+services = ["lightdm", "NetworkManager", "bluetoothd", "power-profiles-daemon"]
+# its network settings are NetworkManager's
+replaces = ["iwd", "network-daemon"]
+logind = true

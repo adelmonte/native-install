@@ -1,0 +1,10 @@
+name = "native desktop"
+description = "native's own compositor and desktop programs (not with systemd as the init)"
+not_systemd = true
+# the Vulkan drivers: without one, niri is what runs
+packages = ["native-desktop", "vulkan-intel", "vulkan-radeon", "alsa-utils", "bluez", "schedule-daemon", "earlyoom"]
+services = ["alsa", "bluetoothd", "schedule-daemon", "earlyoom"]
+
+[session]
+desktop = "niri"
+run = "bus run native-desktop-session"
