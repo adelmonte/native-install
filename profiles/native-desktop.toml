@@ -9,10 +9,6 @@ files."/etc/default/scx" = '''
 SCX_SCHEDULER=scx_lavd
 SCX_FLAGS=""
 '''
-# Some games and Electron programs map more memory areas than the kernel's default allows
-files."/etc/sysctl.d/90-native-desktop.conf" = '''
-vm.max_map_count = 1048576
-'''
 
 [session]
 desktop = "niri"
