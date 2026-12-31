@@ -146,6 +146,9 @@ echo zstd > /sys/block/zram0/comp_algorithm
 echo $(( $(awk '/MemTotal/ {print $2}' /proc/meminfo) / 2 ))K > /sys/block/zram0/disksize
 mkswap -L zram0 /dev/zram0
 swapon -p 100 /dev/zram0
+# Swap in RAM is cheap: use it sooner, and a page at a time.
+echo 180 > /proc/sys/vm/swappiness
+echo 0 > /proc/sys/vm/page-cluster
 ";
 
 fn base(profiles: &[Profile]) -> &Profile {

@@ -2,8 +2,17 @@ name = "native desktop"
 description = "native's own compositor and desktop programs (not with systemd as the init)"
 not_systemd = true
 # the Vulkan drivers: without one, niri is what runs
-packages = ["native-desktop", "vulkan-intel", "vulkan-radeon", "alsa-utils", "bluez", "schedule-daemon", "earlyoom"]
-services = ["alsa", "bluetoothd", "schedule-daemon", "earlyoom"]
+packages = ["native-desktop", "vulkan-intel", "vulkan-radeon", "alsa-utils", "bluez", "schedule-daemon", "earlyoom", "scx-scheds"]
+services = ["alsa", "bluetoothd", "schedule-daemon", "earlyoom", "scx"]
+# The CPU scheduler: scx_lavd is made for interactive use. SCX_SCHEDULER names another, or remove scx from the services
+files."/etc/default/scx" = '''
+SCX_SCHEDULER=scx_lavd
+SCX_FLAGS=""
+'''
+# Some games and Electron programs map more memory areas than the kernel's default allows
+files."/etc/sysctl.d/90-native-desktop.conf" = '''
+vm.max_map_count = 1048576
+'''
 
 [session]
 desktop = "niri"
